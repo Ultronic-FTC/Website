@@ -913,6 +913,15 @@ body.nav-open .hamburger::after {
   animation-play-state: paused;
 }
 
+/* The rows don't animate with reduced motion, so let visitors scroll them */
+@media (prefers-reduced-motion: reduce) {
+  .scroller {
+    overflow-x: auto;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
 
 .section--surfaced {
   background-color: var(--color-background);
