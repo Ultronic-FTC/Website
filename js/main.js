@@ -242,7 +242,6 @@ function initializeScrollers() {
   const scrollers = document.querySelectorAll(config.selectors.scrollers);
   if (!scrollers.length) return;
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   scrollers.forEach((scroller) => {
     const inner = scroller.querySelector(".scroller__inner");
     if (!inner) return;
@@ -287,7 +286,7 @@ function initializeScrollers() {
       
       // Set initial styles on load.
       setTimeout(updateCardStyles, 100);
-    } else if (!reduce) {
+    } else {
       scroller.setAttribute("data-animated", true);
       const children = Array.from(inner.children);
       children.forEach((item) => {
